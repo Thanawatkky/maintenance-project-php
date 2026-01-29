@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-color: #4e54c8;
+    --primary-gradient: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+    --secondary-color: #8f94fb;
+    
+    /* พื้นหลังการ์ดแบบกระจกฝ้า (Modern Glassmorphism) */
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Kanit', sans-serif;
+    color: #333;
+    /* ภาพพื้นหลัง */
+    background-image: url('https://np-eng.co.th/wp-content/uploads/2025/07/preventive-maintenance-1024x683.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    
+    /* เพิ่ม Overlay สีขาวจางๆ ทับภาพพื้นหลังเพื่อให้ตัวหนังสืออ่านง่ายขึ้น */
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.05); /* ปรับความมืดของพื้นหลังเล็กน้อย */
+    z-index: -1;
+}
+
+section {
+    padding: 80px 0;
+    scroll-margin-top: 80px;
+}
+
+/* --- Navbar (Glass Effect) --- */
+.navbar-glass {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-link { 
+    font-weight: 500; 
+    color: #555 !important; 
+    transition: all 0.3s ease; 
+    padding: 8px 16px !important;
+    border-radius: 50px;
+}
+
+.nav-link:hover, .nav-link.active { 
+    color: var(--primary-color) !important; 
+    background: rgba(78, 84, 200, 0.1);
+}
+
+/* --- Cards & Boxes (Glass Style) --- */
+.welcome-banner, .service-card, .dept-card, .dashboard-card, .contact-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px); /* ทำให้พื้นหลังเบลอ */
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s ease;
+    border: var(--glass-border);
+    height: 100%;
+}
+
+/* Welcome Banner */
+.welcome-banner { 
+    padding: 50px; 
+    overflow: hidden; 
+    position: relative; 
+}
+
+/* Service Card */
+.service-card { 
+    padding: 35px 25px; 
+    text-align: center; 
+}
+
+.service-card:hover { 
+    transform: translateY(-10px); 
+    border-color: var(--primary-color); 
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 15px 40px rgba(78, 84, 200, 0.2);
+}
+
+.icon-circle {
+    width: 70px; height: 70px; 
+    background: linear-gradient(135deg, #f0f2f5 0%, #ffffff 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; 
+    color: var(--primary-color); 
+    margin: 0 auto 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .icon-circle { 
+    background: var(--primary-gradient); 
+    color: white; 
+    transform: rotateY(180deg);
+}
+
+/* Department Card (Select Dept) */
+.dept-card { 
+    padding: 30px; 
+    text-align: center; 
+    cursor: pointer; 
+}
+
+.dept-card:hover { 
+    transform: translateY(-5px) scale(1.02); 
+    border-color: var(--primary-color); 
+    background: #fff;
+}
+
+.dept-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.dept-card:hover .dept-icon {
+    transform: scale(1.1);
+}
+
+/* Contact Box */
+.contact-box { 
+    padding: 40px 30px; 
+    text-align: center; 
+}
+
+.contact-box:hover { 
+    transform: translateY(-5px); 
+    background: #fff;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* --- Form Styles --- */
+.form-control {
+    border-radius: 12px;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.form-control:focus {
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(78, 84, 200, 0.1);
+    border-color: var(--primary-color);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    box-shadow: 0 4px 15px rgba(78, 84, 200, 0.4);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(78, 84, 200, 0.5);
+    background: linear-gradient(135deg, #3d42b0 0%, #7b81ea 100%);
+}
+
+/* --- Footer --- */
+footer { 
+    background: rgba(26, 26, 26, 0.95); 
+    color: rgba(255,255,255,0.7); 
+    padding: 40px 0; 
+    margin-top: auto; 
+    backdrop-filter: blur(10px);
+}
